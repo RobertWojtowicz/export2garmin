@@ -36,27 +36,27 @@ with open(path + '/user/omron_backup.csv', 'r') as csv_file:
             IHB = int(row[8])
             emailuser = str(row[9])
 
-            # Determine blood pressure category
+            # Determine blood pressure category, the higher grade of systolic and diastolic counts
             omron_export_category = str(omron_export_category)
             category = "None"
             if omron_export_category == 'eu':
-                if systolic < 130 and diastolic < 85:
-                    category = "Normal"
-                elif (130 <= systolic <= 139 and diastolic < 85) or (systolic < 130 and 85 <= diastolic <= 89):
-                    category = "High-Normal"
-                elif (140 <= systolic <= 159 and diastolic < 90) or (systolic < 140 and 90 <= diastolic <= 99):
-                    category = "Grade_1"
-                elif (160 <= systolic <= 179 and diastolic < 100) or (systolic < 160 and 100 <= diastolic <= 109):
-                    category = "Grade_2"                 
-            elif omron_export_category == 'us':
-                if systolic < 120 and diastolic < 80:
-                    category = "Normal"
-                elif (120 <= systolic <= 129) and diastolic < 80:
-                    category = "High-Normal"
-                elif (130 <= systolic <= 139) or (80 <= diastolic <= 89):
-                    category = "Grade_1"
-                elif (systolic >= 140) or (diastolic >= 90):
+                if systolic >= 160 or diastolic >= 100:
                     category = "Grade_2"
+                elif systolic >= 140 or diastolic >= 90:
+                    category = "Grade_1"
+                elif systolic >= 130 or diastolic >= 85:
+                    category = "High-Normal"
+                else:
+                    category = "Normal"
+            elif omron_export_category == 'us':
+                if systolic >= 140 or diastolic >= 90:
+                    category = "Grade_2"
+                elif systolic >= 130 or diastolic >= 80:
+                    category = "Grade_1"
+                elif systolic >= 120:
+                    category = "High-Normal"
+                else:
+                    category = "Normal"
 
             # Print to temp.log file
             print(f"OMRON * Import data: {unixtime};{omrondate};{omrontime};{systolic:.0f};{diastolic:.0f};{pulse:.0f};{MOV:.0f};{IHB:.0f};{emailuser}")
